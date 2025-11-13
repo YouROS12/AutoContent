@@ -1,0 +1,48 @@
+version: '3.8'
+
+# Development configuration with hot-reload and debugging
+services:
+  postgres:
+    extends:
+      file: docker-compose.yml
+      service: postgres
+
+  redis:
+    extends:
+      file: docker-compose.yml
+      service: redis
+
+  backend:
+    extends:
+      file: docker-compose.yml
+      service: backend
+    environment:
+      - DATABASE_URL=postgresql://autocontent_user:autocontent_pass@postgres:5432/autocontent
+      - REDIS_URL=redis://redis:6379/0
+      - SECRET_KEY=dev-secret-key-not-for-production
+      - DEBUG=True
+      - LOG_LEVEL=DEBUG
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+
+  celery_worker:
+    extends:
+      file: docker-compose.yml
+      service: celery_worker
+    environment:
+      - DATABASE_URL=postgresql://autocontent_user:autocontent_pass@postgres:5432/autocontent
+      - REDIS_URL=redis://redis:6379/0
+      - SECRET_KEY=dev-secret-key-not-for-production
+      - LOG_LEVEL=DEBUG
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+
+  flower:
+    extends:
+      file: docker-compose.yml
+      service: flower
+
+  frontend:
+    extends:
+      file: docker-compose.yml
+      service: frontend
