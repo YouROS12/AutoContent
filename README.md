@@ -41,13 +41,26 @@ AutoContent is a modern, full-stack application that automatically generates hig
 
 ## 📋 Prerequisites
 
+### For Docker Setup (Recommended)
 - Docker & Docker Compose
+- OpenAI API Key
+- Google Gemini API Key (for Nano Banana)
+
+### For Local Development
+- Python 3.11+
+- Node.js 20+
+- PostgreSQL 15+
+- Redis 7+
 - OpenAI API Key
 - Google Gemini API Key (for Nano Banana)
 
 ## 🚀 Quick Start
 
-### 1. Clone the repository
+Choose your preferred method:
+
+### Option A: Docker (Recommended for Production)
+
+#### 1. Clone the repository
 
 ```bash
 git clone <repository-url>
@@ -78,12 +91,59 @@ docker-compose up -d
 docker-compose -f docker-compose.dev.yml up
 ```
 
-### 4. Access the application
+#### 4. Access the application
 
 - **Frontend**: http://localhost:3000
 - **Backend API**: http://localhost:8000
 - **API Docs**: http://localhost:8000/docs
 - **Celery Flower**: http://localhost:5555
+
+---
+
+### Option B: Local Development (For Development)
+
+Perfect for active development with faster restarts and easier debugging.
+
+#### Linux/Mac
+
+```bash
+# 1. Run setup (only once)
+chmod +x setup-local.sh start-local.sh stop-local.sh
+./setup-local.sh
+
+# 2. Edit backend/.env and add your API keys
+nano backend/.env
+
+# 3. Start all services
+./start-local.sh
+
+# 4. To stop services
+./stop-local.sh
+```
+
+#### Windows
+
+```batch
+# 1. Run setup (only once)
+setup-local.bat
+
+# 2. Edit backend\.env and add your API keys
+
+# 3. Start all services
+start-local.bat
+
+# 4. To stop services
+stop-local.bat
+```
+
+**Access Points (same as Docker):**
+- Frontend: http://localhost:3000
+- Backend API: http://localhost:8000/docs
+- Celery Flower: http://localhost:5555
+
+**📚 For detailed local development guide, see [DEVELOPMENT.md](DEVELOPMENT.md)**
+
+---
 
 ## 🛠️ Development Setup
 

@@ -2,15 +2,30 @@
 
 Get AutoContent running in 5 minutes!
 
-## Prerequisites
+## Choose Your Method
+
+### Option A: Docker (Easiest)
+- Prerequisites: Docker & Docker Compose
+- Best for: Quick testing, production
+
+### Option B: Local Development
+- Prerequisites: Python 3.11+, Node.js 20+, PostgreSQL, Redis
+- Best for: Active development, debugging
+- Guide: See below or [DEVELOPMENT.md](DEVELOPMENT.md)
+
+---
+
+## Docker Quick Start
+
+### Prerequisites
 
 - Docker & Docker Compose installed
 - OpenAI API Key
 - Google Gemini API Key
 
-## Steps
+### Steps
 
-### 1. Set Up API Keys (1 minute)
+#### 1. Set Up API Keys (1 minute)
 
 ```bash
 cd backend
@@ -63,6 +78,45 @@ You now have:
 - ✅ A working AutoContent installation
 - ✅ Products imported
 - ✅ AI-generated content
+
+---
+
+## Local Development Quick Start
+
+For developers who want to run without Docker:
+
+### Linux/Mac
+
+```bash
+# 1. Setup (one time)
+./setup-local.sh
+
+# 2. Add API keys to backend/.env
+nano backend/.env
+
+# 3. Start services
+./start-local.sh
+
+# 4. Access http://localhost:3000
+```
+
+### Windows
+
+```batch
+# 1. Setup (one time)
+setup-local.bat
+
+# 2. Add API keys to backend\.env
+
+# 3. Start services
+start-local.bat
+
+# 4. Access http://localhost:3000
+```
+
+**See [DEVELOPMENT.md](DEVELOPMENT.md) for detailed instructions.**
+
+---
 
 ## Next Steps
 
